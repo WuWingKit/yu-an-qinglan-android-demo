@@ -2,17 +2,26 @@
 
 渝安青澜是一款面向重庆生态安葬与生命纪念场景的 Android APP。应用以本地数据与本地状态完整呈现产品流程，不建设后端 API，不承接真实殡葬预约、支付或政务申报。
 
-## 当前阶段
+## 项目状态
 
-当前版本为 **2.1.0**，在 46 个路由全部可达的基础上完成树洞内容、宠物影像修复、首页轮播素材、轻回应动画及版权授权详情优化（见 [2.1.0 发布说明](docs/release-notes-v2.1.0.md)、[开发交接](docs/agent-handoff.md) 与 [公共契约](docs/contracts/feature-development.md)），包括：
+**本项目因项目终止而归档，开发与维护已结束。** 最终发布版本为 **v2.1.1**（`versionCode 6`，2026-09-08 发布）。仓库以只读形式保留源码、文档和发布记录。
+
+## 下载与安装
+
+- [v2.1.1 Android 安装包](https://github.com/WuWingKit/yu-an-qinglan-android-demo/releases/download/v2.1.1/yu-an-qinglan-v2.1.1.apk)适用于 Android 8.0（API 26）及以上版本，使用项目的 Android 调试证书签名。
+- [最终发布页](https://github.com/WuWingKit/yu-an-qinglan-android-demo/releases/tag/v2.1.1)提供该版本的 APK 和源码快照。[发布说明与 APK 校验值](docs/release-notes-v2.1.1.md)
+- [归档主分支源码 ZIP](https://github.com/WuWingKit/yu-an-qinglan-android-demo/archive/refs/heads/main.zip)包含最新说明与源码。完整 Git 历史可通过 `git clone https://github.com/WuWingKit/yu-an-qinglan-android-demo.git` 获取。
+
+## 最终版本功能
 
 - 5 Tab 外壳与 46 路由（45 既有 + 新增版权详情路由）：首页/政策（9）、安葬双轨（10）、追忆（15）、树洞（3）、我的（8）+ 启动页。
-- 树洞"拾一封信"双池扩充至各 10 条原创温和留言，阅读卡展示虚构昵称/非实名 ID/头像/时间；点灯、叶片、花朵三种克制轻回应动画（低动态偏好下降级，不记录计数）。
+- 人间树洞与生灵树洞各有 15 条预置留言，提供点灯、叶片和花朵三种轻回应。动画遵循系统低动态设置。
+- AI 追忆提供母亲、外公、周雅琴和狗狗小满四组配对照片与预制成片，支持本机预览、保存和销毁。生成进度为本地流程反馈，播放内容来自应用内置的视频。
 - 人类/宠物纪念档案支持出生与离世日期（仅年份/年月/完整三档精度，旧 JSON 与旧快照兼容）。
 - 首页轮播每页可配遮罩（按实测亮度推导）、园区导览出入口高辨识颜色+图标+形状（不只靠颜色）。
 - 个人中心版权及授权收纳为单行入口，详情页与中英文授权书查看器完整可访问。
 - 老年模式（全局字号/热区/对比度增强，DataStore 持久化）；本地数据层（DataStore 设置、JSON 本地内容、私有目录文件）；人宠双轨、树洞双池强类型隔离。
-- 质量门禁（截至 2.0 发布）：`testDebugUnitTest` 38 套件 / 246 用例全绿；`lintDebug`、`assembleRelease` 通过；Pixel 7 API 36 上 15 个 Compose UI 测试全绿。
+- v2.1.1 发布验证覆盖 249 项单元测试、Android Lint、Release 构建以及 Pixel 7 API 36 模拟器的覆盖安装和新增成片播放。
 
 里程碑与变更见 [变更记录](CHANGELOG.md)。
 
@@ -36,10 +45,20 @@
 
 - Windows 11
 - Android Studio 2026.1
-- Kotlin + Jetpack Compose + Material 3
-- Compile / Target SDK 36
-- Android 16 模拟器：`Pixel_7_API_36`，建议固定使用端口 `5560`
-- 项目构建使用 Gradle Wrapper，SDK 路径由未提交的 `local.properties` 提供
+- JDK 21，Java 与 Kotlin 编译目标均为 JVM 17
+- Gradle Wrapper 9.1.0、Android Gradle Plugin 9.0.1、Kotlin 2.2.10
+- Jetpack Compose 与 Material 3，依赖版本见 [版本目录](gradle/libs.versions.toml)
+- Android SDK Platform 36，`compileSdk = 36`、`targetSdk = 36`、`minSdk = 26`
+- Android 16 模拟器 `Pixel_7_API_36`
+
+使用 Android Studio 打开仓库根目录并同步 Gradle，或参照 [local.properties.example](local.properties.example) 设置本机 SDK 路径。在 Windows PowerShell 中可运行以下命令。
+
+```powershell
+.\gradlew.bat :app:testDebugUnitTest :app:lintDebug :app:assembleDebug --max-workers=1
+.\gradlew.bat :app:assembleRelease --max-workers=1
+```
+
+APK 通常输出至 `app/build/outputs/apk/`。项目根路径含非 ASCII 字符时，应用模块的构建产物位于 Gradle 用户目录内的 `project-builds/yuanqinglan/app/outputs/apk/`。
 
 ## 资料来源
 
